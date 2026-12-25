@@ -17,6 +17,24 @@ There are no accounts, no cloud and no analytics.
 
 ---
 
+## Quick install: the ready-made IPA
+
+Each push to `main` makes GitHub build a fresh **unsigned** `Judgy.ipa` and attach it to the [latest release](../../releases/latest). Your iPhone will only install an app that's signed, so sign it with your free Apple ID using **Sideloadly**:
+
+1. Download `Judgy.ipa` from the latest release.
+2. Install [Sideloadly](https://sideloadly.io) on your Mac and open it.
+3. Plug in your iPhone, unlock it, and tap **Trust** if it asks.
+4. Drag `Judgy.ipa` into Sideloadly, enter your Apple ID, and click **Start**. If it complains about the bundle ID, tick the option that lets Sideloadly change it.
+5. On the iPhone, go to **Settings → General → VPN & Device Management**, tap your Apple ID and choose **Trust**.
+6. Turn on **Settings → Privacy & Security → Developer Mode** if it asks, then restart the phone.
+7. Open Judgy and jump to [Step 7: Pair the ring](#step-7-pair-the-ring).
+
+The signature still expires after 7 days. To renew, run Sideloadly again with the same IPA and Apple ID. That installs over the old copy, so your data stays.
+
+AltStore works too, if you'd rather use that. Prefer to build it yourself? Follow the steps below.
+
+---
+
 ## What you need
 
 - A Mac. Xcode 16 or newer needs **macOS 14.5 or later**.
