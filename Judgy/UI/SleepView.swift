@@ -121,7 +121,7 @@ struct SleepView: View {
             }
             .refreshable { await ring.sync() }
             .judgyBackground()
-            .navigationTitle("Naps")
+            .navigationTitle("Sleep")
         }
     }
 

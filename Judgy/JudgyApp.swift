@@ -41,13 +41,13 @@ struct RootView: View {
     var body: some View {
         TabView {
             TodayView()
-                .tabItem { Label("Verdict", systemImage: "face.smiling.inverse") }
+                .tabItem { Label("Today", systemImage: "face.smiling.inverse") }
             HeartView()
-                .tabItem { Label("Ticker", systemImage: "heart.fill") }
+                .tabItem { Label("Heart", systemImage: "heart.fill") }
             SleepView()
-                .tabItem { Label("Naps", systemImage: "moon.zzz.fill") }
+                .tabItem { Label("Sleep", systemImage: "moon.zzz.fill") }
             MovesView()
-                .tabItem { Label("Shuffle", systemImage: "figure.walk") }
+                .tabItem { Label("Activity", systemImage: "figure.walk") }
             RingSettingsView()
                 .tabItem { Label("Ring", systemImage: "circle.circle") }
         }

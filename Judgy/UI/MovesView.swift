@@ -122,7 +122,7 @@ struct MovesView: View {
             }
             .refreshable { await ring.sync() }
             .judgyBackground()
-            .navigationTitle("Shuffle")
+            .navigationTitle("Activity")
         }
     }
 

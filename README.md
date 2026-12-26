@@ -122,10 +122,10 @@ Apps signed with a free Apple ID stop opening after **7 days**. To renew:
 
 | Tab | What's there |
 |---|---|
-| **Verdict** | Today's Judgment Score (0–100), a roast for every metric, and Judgy's face. Tap Judgy for a new insult. Pull down to sync. |
-| **Ticker** | Heart rate, HRV, stress, SpO2 and skin temperature charts for any day. Buttons for live heart-rate and SpO2 spot checks. |
-| **Naps** | Sleep stage chart, stage breakdown, and the last 7 nights. |
-| **Shuffle** | Steps by hour, distance and calories, and the last 7 days against your goal. |
+| **Today** | Today's Judgment Score (0–100), a roast for every metric, and Judgy's face. Tap Judgy for a new insult. Pull down to sync. |
+| **Heart** | Heart rate, HRV, stress, SpO2 and skin temperature charts for any day. Buttons for live heart-rate and SpO2 spot checks. |
+| **Sleep** | Sleep stage chart, stage breakdown, and the last 7 nights. |
+| **Activity** | Steps by hour, distance and calories, and the last 7 days against your goal. |
 | **Ring** | Connection, battery, tracking settings, spice level, body profile, data export and a packet log. |
 
 **Spice levels:** Mild 🥛 / Spicy 🌶️ / Unhinged 🔥. The insults target your data, never you as a person.

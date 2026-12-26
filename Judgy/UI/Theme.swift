@@ -75,6 +75,8 @@ struct StickerCard<Content: View>: View {
                         .fill(Theme.ink)
                         .offset(x: 4, y: 5)
                     RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .fill(Theme.card)
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
                         .fill(tint)
                     RoundedRectangle(cornerRadius: 22, style: .continuous)
                         .strokeBorder(Theme.ink, lineWidth: 2.5)

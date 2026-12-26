@@ -137,7 +137,7 @@ struct RingSettingsView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Theme.bg.ignoresSafeArea())
-            .navigationTitle("Ring stuff")
+            .navigationTitle("Ring")
             .sheet(isPresented: $showScan) { ScanView() }
             .sheet(item: $share) { item in ShareSheet(items: [item.url]) }
             .confirmationDialog("Delete all data?", isPresented: $confirmErase, titleVisibility: .visible) {

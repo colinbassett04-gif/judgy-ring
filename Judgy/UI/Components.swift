@@ -147,6 +147,8 @@ struct ConnectionBadge: View {
                 Text("\(b.level)%").font(.judgy(13, .heavy)).foregroundStyle(Theme.ink)
             }
         }
+        .lineLimit(1)
+        .fixedSize()
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
         .background(Capsule().fill(Theme.card))

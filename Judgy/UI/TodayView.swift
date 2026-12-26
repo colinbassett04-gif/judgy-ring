@@ -31,9 +31,10 @@ struct TodayView: View {
                                 .font(.judgy(13, .black)).tracking(2).foregroundStyle(Theme.subtle)
                             Text(now.formatted(.dateTime.weekday(.wide).month().day()))
                                 .font(.judgy(26, .black)).foregroundStyle(Theme.ink)
+                                .lineLimit(1).minimumScaleFactor(0.6)
                         }
-                        Spacer()
-                        ConnectionBadge()
+                        Spacer(minLength: 8)
+                        ConnectionBadge().layoutPriority(1)
                     }
 
                     if ring.phase == .syncing, let status = ring.syncStatus {
@@ -46,7 +47,7 @@ struct TodayView: View {
                         StickerCard(tint: Theme.score.opacity(0.35)) {
                             VStack(alignment: .leading, spacing: 10) {
                                 Text("No ring, no roast.").font(.judgy(20, .black)).foregroundStyle(Theme.ink)
-                                Text("Pair your ring and I'll start judging. Make sure it's removed from QRing and from iPhone Bluetooth settings first.")
+                                Text("Pair your ring and I'll start judging. No QRing needed. If you already set it up there, unpair it in QRing first.")
                                     .font(.judgy(15, .medium)).foregroundStyle(Theme.ink)
                                 Button("Find my ring") { showScan = true }
                                     .buttonStyle(ChunkyButtonStyle())

@@ -40,7 +40,7 @@ struct HeartView: View {
             }
             .refreshable { await ring.sync() }
             .judgyBackground()
-            .navigationTitle("Ticker")
+            .navigationTitle("Heart")
             .sheet(item: $live) { kind in
                 LiveMeasureView(kind: kind)
                     .presentationDetents([.medium, .large])
