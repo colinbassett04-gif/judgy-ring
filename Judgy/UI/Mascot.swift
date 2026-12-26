@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Judgy: a squishy bubblegum blob with a tiny ring on its antenna.
+/// Judgy: a squishy bubblegum blob with a curly goo tuft.
 /// Expression follows the mood of the data. It wobbles, breathes and blinks.
 struct Mascot: View {
     var mood: Mood
@@ -35,7 +35,7 @@ private struct BlobPainter {
     static let feet = Color(hex: 0x9A63F2)
     static let cheek = Color(hex: 0xFF4F8B)
     static let gold = Color(hex: 0xFFD23F)
-    static let gem = Color(hex: 0x2EC4E6)
+    static let blue = Color(hex: 0x2EC4E6)
     static let drop = Color(hex: 0x9BE3FF)
 
     var ink: Color { Self.ink }
@@ -92,8 +92,9 @@ private struct BlobPainter {
     func draw() {
         drawFeet()
         drawArms()
-        if mood != .party { drawAntenna() }
+        if mood != .party { drawTuftOutline() }
         drawBody()
+        if mood != .party { drawTuftFill() }
         if mood == .party { drawPartyHat() }
         drawCheeks()
         drawEyes()
@@ -128,34 +129,26 @@ private struct BlobPainter {
         }
     }
 
-    func drawAntenna() {
+    /// The curly goo tuft on its head, as a tube: a thick ink stroke drawn behind the body,
+    /// then a body-coloured stroke drawn over it so the tuft melts into the head.
+    func tuftPath() -> Path {
         let top = cy - ry * 0.97
-        let sway = CGFloat(sin(t * 2.2)) * r * 0.09
-        let tip = CGPoint(x: cx + sway, y: top - r * 0.5)
-        var stalk = Path()
-        stalk.move(to: CGPoint(x: cx, y: top + r * 0.1))
-        stalk.addCurve(to: tip, control1: CGPoint(x: cx, y: top - r * 0.2), control2: CGPoint(x: tip.x, y: tip.y + r * 0.2))
-        line(stalk, lw)
-
-        // The tiny ring
-        let rr = r * 0.17
-        let rc = CGPoint(x: tip.x, y: tip.y - rr)
-        let band = ellipse(rc.x, rc.y, rr, rr)
-        line(band, lw * 2.0)
-        line(band, lw * 0.9, Self.gold)
-
-        // Its gem
-        let g = rr * 0.55
-        let gx = rc.x, gy = rc.y - rr - g * 0.35
-        var gem = Path()
-        gem.move(to: CGPoint(x: gx - g, y: gy))
-        gem.addLine(to: CGPoint(x: gx - g * 0.5, y: gy - g * 0.6))
-        gem.addLine(to: CGPoint(x: gx + g * 0.5, y: gy - g * 0.6))
-        gem.addLine(to: CGPoint(x: gx + g, y: gy))
-        gem.addLine(to: CGPoint(x: gx, y: gy + g * 0.9))
-        gem.closeSubpath()
-        fillStroke(gem, Self.gem, lw * 0.7)
+        let sway = CGFloat(sin(t * 2.2)) * r * 0.06
+        let bx = cx + r * 0.02, by = top + r * 0.07
+        let sx = bx + sway
+        var p = Path()
+        p.move(to: CGPoint(x: bx, y: by))
+        p.addCurve(to: CGPoint(x: sx - r * 0.22, y: by - r * 0.62),
+                   control1: CGPoint(x: bx - r * 0.02, y: by - r * 0.3), control2: CGPoint(x: sx - r * 0.3, y: by - r * 0.42))
+        p.addCurve(to: CGPoint(x: sx + r * 0.13, y: by - r * 0.52),
+                   control1: CGPoint(x: sx - r * 0.12, y: by - r * 0.8), control2: CGPoint(x: sx + r * 0.2, y: by - r * 0.72))
+        p.addCurve(to: CGPoint(x: sx - r * 0.02, y: by - r * 0.55),
+                   control1: CGPoint(x: sx + r * 0.09, y: by - r * 0.42), control2: CGPoint(x: sx - r * 0.04, y: by - r * 0.46))
+        return p
     }
+
+    func drawTuftOutline() { line(tuftPath(), r * 0.3) }
+    func drawTuftFill() { line(tuftPath(), r * 0.3 - lw * 1.8, Self.top) }
 
     func drawBody() {
         let body = blobPath()
@@ -183,7 +176,7 @@ private struct BlobPainter {
         fillStroke(hat, Self.gold, lw)
         fillStroke(ellipse(hx + r * 0.06, ht, r * 0.08, r * 0.08), Self.cheek, lw * 0.7)
 
-        let confetti: [(CGFloat, CGFloat, Color)] = [(-0.95, -0.9, Self.cheek), (0.95, -1.0, Self.gem),
+        let confetti: [(CGFloat, CGFloat, Color)] = [(-0.95, -0.9, Self.cheek), (0.95, -1.0, Self.blue),
                                                      (-1.1, -0.2, Self.gold), (1.15, -0.35, Color(hex: 0x7DC41F))]
         for (dx, dy, c) in confetti {
             let bit = Path(CGRect(x: -r * 0.05, y: -r * 0.025, width: r * 0.1, height: r * 0.05))
